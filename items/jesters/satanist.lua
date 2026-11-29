@@ -22,5 +22,25 @@ BundlesOfFun.Joker {
                 }
             end
         end
+    end,
+    joker_display_def = function(JokerDisplay)
+        return {
+            retrigger_function = function(playing_card, scoring_hand, held_in_hand, joker_card)
+                if held_in_hand or not scoring_hand or not JokerDisplay.in_scoring(playing_card, scoring_hand) or BOF.nc(playing_card, "base", "id") == 6 then
+                    return 0
+                end
+                local six_count = 0
+                local play_cards = BOF.nc(G.play, "cards") or {}
+                if #play_cards == 0 then
+                    play_cards = scoring_hand
+                end
+                for _, c in ipairs(play_cards) do
+                    if BOF.nc(c, "base", "id") == 6 then
+                        six_count = six_count + 1
+                    end
+                end
+                return six_count * JokerDisplay.calculate_joker_triggers(joker_card)
+            end
+        }
     end
 }
