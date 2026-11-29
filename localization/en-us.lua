@@ -888,6 +888,15 @@ return {
                     "that contain a {C:attention}Two Pair"
                 }
             },
+            j_bof_bob = {
+                name = "B.O.B.",
+                text = {
+                    "Each card held in hand becomes",
+                    "a random {C:attention}scoring rank{} every",
+                    "{C:attention}#1# {C:inactive}[#2#] {C:attention}consecutive{} hand#<s>1#",
+                    "that contain a {C:attention}Two Pair"
+                }
+            },
             j_bof_pinhead = {
                 name = "Pinhead",
                 text = {

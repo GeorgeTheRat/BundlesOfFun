@@ -16,6 +16,7 @@ BundlesOfFun.Joker {
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
         return {
+            key = BundlesOfFun.config.evil_dih and "j_bof_bob" or "j_bof_gelatinous",
             vars = {
                 card.ability.extra.req,
                 card.ability.extra.count
@@ -117,6 +118,11 @@ BundlesOfFun.Joker {
             end
         end
     end,
+    set_sprites = function(self, card)
+        if self.discovered and BundlesOfFun.config.evil_dih then
+            card.children.center.atlas = G.ASSET_ATLAS["bof_evil_dih"]
+        end
+	end,
     joker_display_def = function()
         return {
             reminder_text = {
