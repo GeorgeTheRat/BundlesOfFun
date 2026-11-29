@@ -39,5 +39,26 @@ BundlesOfFun.Joker {
         else
             badges[#badges + 1] = create_badge(localize("k_common"), G.C.RARITY[1], G.C.WHITE, 1.2)
         end
-    end
+    end,
+    joker_display_def = function()
+        return {
+            text = {
+                {
+                    ref_table = "card.joker_display_values",
+                    ref_value = "chips",
+                    signed = true,
+                    retrigger_type = "*",
+                    colour = G.C.CHIPS
+                }
+            },
+            calc_function = function(card)
+                local text = JokerDisplay.evaluate_hand()
+                if text == 'Unknown' or text == 'NULL' or not G.GAME.hands[text] then
+                    card.joker_display_values.chips = 0
+                else
+                    card.joker_display_values.chips = G.GAME.hands[text].chips
+                end
+            end
+        }
+    end,
 }
