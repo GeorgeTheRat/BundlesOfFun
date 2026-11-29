@@ -771,18 +771,23 @@ end
 -- decay: preserve card order by sorting by saved index instead of visual pos
 local original_align_cards = CardArea.align_cards
 function CardArea:align_cards(...)
-    local result = original_align_cards(self, ...)
-    if self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay" and not G.GAME.blind.disabled then
-        local all_have_indices = true
+    local is_decay = self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay" and not G.GAME.blind.disabled
+    if is_decay then
+        local next_index = 0
+        for _, card in ipairs(self.cards) do
+            next_index = math.max(next_index, card.bof_decay_index or 0)
+        end
         for _, card in ipairs(self.cards) do
             if not card.bof_decay_index then
-                all_have_indices = false
-                break
+                next_index = next_index + 1
+                card.bof_decay_index = next_index
             end
+            card.states.drag.can = true
         end
-        if all_have_indices then
-            table.sort(self.cards, function (a, b) return (a.bof_decay_index or 0) < (b.bof_decay_index or 0) end)
-        end
+    end
+    local result = original_align_cards(self, ...)
+    if is_decay then
+        table.sort(self.cards, function (a, b) return a.bof_decay_index < b.bof_decay_index end)
     end
     return result
 end
@@ -801,7 +806,6 @@ function CardArea:sort(mod)
     end
     return original_cardarea_sort(self, mod)
 end
-
 -- decay: disable sort buttons
 local original_sort_hand_value = G.FUNCS.sort_hand_value
 function G.FUNCS.sort_hand_value(e)
