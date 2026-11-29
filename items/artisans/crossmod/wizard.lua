@@ -71,5 +71,17 @@ BundlesOfFun.Joker {
                 end
             end
         end
+    end,
+    in_pool = function()
+        if not G.playing_cards then return false end
+        if BOF.nc(PB_UTIL, "has_suit_in_deck") then
+            return PB_UTIL.has_suit_in_deck("paperback_Stars", true)
+        end
+        for _, card in ipairs(G.playing_cards) do
+            if card.base.suit == "paperback_Stars" then
+                return true
+            end
+        end
+        return false
     end
 }
