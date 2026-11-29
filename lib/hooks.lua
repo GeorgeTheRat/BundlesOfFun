@@ -563,7 +563,7 @@ function ease_ante(mod)
     if new_ante ~= current_ante then
         G.GAME.bof_hands_played_last_ante = G.GAME.bof_hands_played_this_ante or 0
         G.GAME.bof_hands_played_this_ante = 0
-        G.GAME.bof_current_ante = new_ante
+        G.GAME.bof_current_ante = current_ante
         local muddy_cards = SMODS.find_card("j_bof_muddy")
         if muddy_cards then
             for _, muddy in ipairs(muddy_cards) do
@@ -784,12 +784,12 @@ end
 local original_card_redeem = Card.redeem
 function Card:redeem()
     if self.ability.set == "Voucher" then
-        G.GAME.bof_vouchers_redeemed_this_ante = (G.GAME.bof_vouchers_redeemed_this_ante or 0) + 1
         local current_ante = G.GAME.round_resets.ante or 1
         if current_ante ~= G.GAME.bof_current_ante then
-            G.GAME.bof_vouchers_redeemed_this_ante = 1
+            G.GAME.bof_vouchers_redeemed_this_ante = 0
             G.GAME.bof_current_ante = current_ante
         end
+        G.GAME.bof_vouchers_redeemed_this_ante = (G.GAME.bof_vouchers_redeemed_this_ante or 0) + 1
         check_for_unlock({ bof_vouchers_redeemed_this_ante = G.GAME.bof_vouchers_redeemed_this_ante })
     end
     return original_card_redeem(self)
