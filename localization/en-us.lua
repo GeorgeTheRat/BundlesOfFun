@@ -733,7 +733,7 @@ return {
                 name = "Fnesen",
                 text = {
                     {
-                        "{C:debuff}Debuff{} a random {C:attention}Joker",
+                        "{C:debuff}Debuffs{} a random {C:attention}Joker",
                         "every hand played"
                     },
                     {

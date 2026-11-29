@@ -105,6 +105,51 @@ if specific_vars and specific_vars.debuffed and not res.replace_debuff and self.
 -- patch end
 '''
 
+# let jd debuff boxes bypass usual display check
+[[patches]]
+[patches.pattern]
+target = '=[SMODS JokerDisplay "src/ui.lua"]'
+pattern = '''
+if JokerDisplay.config.hide_empty and not card:joker_display_has_info() then return false end
+if self.joker_display_type == "DEBUFF" then return card.debuff end
+'''
+position = "at"
+match_indent = true
+payload = '''
+-- bof patch
+if self.joker_display_type == "DEBUFF" then return card.debuff end
+if JokerDisplay.config.hide_empty and not card:joker_display_has_info() then return false end
+-- patch end
+'''
+
+# replace jd debuff text only for fnesen
+[[patches]]
+[patches.pattern]
+target = '=[SMODS JokerDisplay "src/display_functions.lua"]'
+pattern = '''
+self.children.joker_display_debuff:add_text(
+    replace_debuff_text or { { text = "" .. localize("k_debuffed"), colour = G.C.UI.TEXT_INACTIVE } },
+    replace_debuff_text_config)
+'''
+position = "at"
+match_indent = true
+payload = '''
+-- bof patch
+self.children.joker_display_debuff:add_text(
+    (self.config.center.key == "j_bof_fnesen" and {
+        {
+            border_nodes = {
+                {
+                    ref_table = self.ability.extra,
+                    ref_value = "xmult",
+                    signed = "X",
+                }
+            }
+        }
+    }) or replace_debuff_text or { { text = "" .. localize("k_debuffed"), colour = G.C.UI.TEXT_INACTIVE } }, replace_debuff_text_config)
+-- patch end
+'''
+
 # rare jokers cost double with jocker owned
 [[patches]]
 [patches.pattern]
