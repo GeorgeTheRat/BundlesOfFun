@@ -753,19 +753,53 @@ G.FUNCS.evaluate_play = function(e)
     return original_evaluate_play(e)
 end
 
--- decay: hand cards cannot be dragged/reordered at all. set_ranks is vanilla's own
--- pass that (re)grants drag to every hand card (its final else branch, since hand is
--- neither deck/play/shop/consumeable) - it runs whenever the hand's composition/order
--- changes, so it's the right point to immediately revoke it again while Decay is active.
+-- decay: cards can be dragged but snap back to original pos
 local original_set_ranks = CardArea.set_ranks
 function CardArea:set_ranks()
     original_set_ranks(self)
-    if self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay"
-        and not G.GAME.blind.disabled then
+    if self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay" and not G.GAME.blind.disabled then
+        for i, card in ipairs(self.cards) do
+            card.states.drag.can = true
+            card.bof_decay_index = i
+        end
+    elseif self == G.hand then
         for _, card in ipairs(self.cards) do
-            card.states.drag.can = false
+            card.bof_decay_index = nil
         end
     end
+end
+-- decay: preserve card order by sorting by saved index instead of visual pos
+local original_align_cards = CardArea.align_cards
+function CardArea:align_cards(...)
+    local result = original_align_cards(self, ...)
+    if self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay" and not G.GAME.blind.disabled then
+        local all_have_indices = true
+        for _, card in ipairs(self.cards) do
+            if not card.bof_decay_index then
+                all_have_indices = false
+                break
+            end
+        end
+        if all_have_indices then
+            table.sort(self.cards, function (a, b) return (a.bof_decay_index or 0) < (b.bof_decay_index or 0) end)
+        end
+    end
+    return result
+end
+-- decay: force unsorted hand
+local original_cardarea_sort = CardArea.sort
+function CardArea:sort(mod)
+    local is_decay = self == G.hand and BOF.nc(G.GAME, "blind", "config", "blind", "key") == "bl_bof_decay" and not G.GAME.blind.disabled
+    if is_decay then
+        if not G.GAME.bof_decay_saved_sort then
+            G.GAME.bof_decay_saved_sort = G.hand.config.sort
+        end
+        mod = "off"
+    elseif G.GAME.bof_decay_saved_sort and self == G.hand then
+        G.hand.config.sort = G.GAME.bof_decay_saved_sort
+        G.GAME.bof_decay_saved_sort = nil
+    end
+    return original_cardarea_sort(self, mod)
 end
 
 -- decay: disable sort buttons
