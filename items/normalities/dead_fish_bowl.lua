@@ -74,5 +74,16 @@ BundlesOfFun.Joker {
     end,
     in_pool = function()
         return false
+    end,
+    joker_display_def = function()
+        return {
+            reminder_text = {
+                { text = "(" },
+                { text = "$", colour = G.C.GOLD },
+                { ref_table = "card", ref_value = "sell_cost", colour = G.C.GOLD },
+                { text = ")" },
+            },
+            reminder_text_config = { scale = 0.35 }
+        }
     end
 }

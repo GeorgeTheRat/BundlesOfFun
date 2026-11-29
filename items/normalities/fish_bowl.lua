@@ -88,5 +88,28 @@ BundlesOfFun.Joker {
     end,
     in_pool = function(self, args)
         return not next(SMODS.find_card("j_bof_dead_fish_bowl"))
+    end,
+    joker_display_def = function()
+        return {
+            extra = {
+                {
+                    { text = "(" },
+                    { ref_table = "card.joker_display_values", ref_value = "odds" },
+                    { text = ")" },
+                }
+            },
+            extra_config = { colour = G.C.GREEN, scale = 0.3 },
+            reminder_text = {
+                { text = "(" },
+                { text = "$", colour = G.C.GOLD },
+                { ref_table = "card", ref_value = "sell_cost", colour = G.C.GOLD },
+                { text = ")" },
+            },
+            reminder_text_config = { scale = 0.35 },
+            calc_function = function(card)
+                local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "j_bof_fish_bowl")
+                card.joker_display_values.odds = localize({ type = "variable", key = "jdis_odds", vars = { numerator, denominator } })
+            end
+        }
     end
 }
