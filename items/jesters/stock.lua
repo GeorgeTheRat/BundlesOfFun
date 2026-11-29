@@ -49,10 +49,7 @@ BundlesOfFun.Joker {
             card.ability.extra.enhancement = best_enh or "m_bonus"
         end
         local center = G.P_CENTERS[card.ability.extra.enhancement]
-        local name = center and center.name or "Bonus"
-        if not name:lower():find("card") then
-            name = name .. " Card"
-        end
+        local name = center and localize({ type = "name_text", set = "Enhanced", key = card.ability.extra.enhancement }) or localize({ type = "name_text", set = "Enhanced", key = "m_bonus" })
         if center then
             info_queue[#info_queue + 1] = center
         end

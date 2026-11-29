@@ -81,11 +81,12 @@ function BundlesOfFun.ordinalize(num)
         num = tonumber(num)
     end
     num = tonumber(num) or 1
-    
+    if BOF.nc(G, "SETTINGS", "language") and (G.SETTINGS.language == "es_ES" or G.SETTINGS.language == "es_419") then
+        return tostring(num) .. "º"
+    end
     local abs_n = math.abs(num)
     local last_two = abs_n % 100
     local last_one = abs_n % 10
-    
     local suffix = "th"
     if last_two ~= 11 and last_two ~= 12 and last_two ~= 13 then
         if last_one == 1 then
