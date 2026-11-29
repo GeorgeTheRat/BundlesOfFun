@@ -62,7 +62,7 @@ BundlesOfFun.Joker {
 }
 
 -- gumphrey and bearded joker have the same effect so disable bearded
-if SMODS.find_mod("allinjest") then
+if next(SMODS.find_mod("allinjest")) then
     SMODS.Joker:take_ownership("aij_bearded_joker", {
         in_pool = function(self, args)
             return false
