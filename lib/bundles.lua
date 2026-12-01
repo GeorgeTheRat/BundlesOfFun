@@ -255,6 +255,39 @@ function BundlesOfFun.sync_all_crossmods()
     end
 end
 
+-- hook into deck selection pool generation to filter based on bundle/crossmod
+if BOF.nc(SMODS, "RunSelect", "Pages", "deck_choice", "generate_pool") then
+    local old_generate_pool = SMODS.RunSelect.Pages.deck_choice.generate_pool
+    SMODS.RunSelect.Pages.deck_choice.generate_pool = function(self)
+        local pool = old_generate_pool(self)
+        if not pool then return pool end
+        local filtered = {}
+        for _, deck in ipairs(pool) do
+            if is_center_enabled(deck) then
+                table.insert(filtered, deck)
+            end
+        end
+        return filtered
+    end
+end
+
+-- refresh the run screen deck pool when run select screen is opened
+function BundlesOfFun.refresh_run_screen()
+    if BOF.nc(SMODS, "RunSelect", "Pages", "deck_choice") then
+        local page = SMODS.RunSelect.Pages.deck_choice
+        if page and page.generate_pool then
+            page.pool = page:generate_pool()
+        end
+    end
+end
+
+-- hook into run select screen opening to regenerate pool
+local old_run_select_galdur = G.UIDEF.run_select_galdur
+function G.UIDEF.run_select_galdur(type)
+    BundlesOfFun.refresh_run_screen()
+    return old_run_select_galdur(type)
+end
+
 -- hook into Game:init_objective to sync crossmods when game starts
 if Game.init_objective then
     local original_init_objective = Game.init_objective
@@ -289,6 +322,7 @@ end
 -- handle bundle toggle with pool sync and live update
 function BundlesOfFun.on_bundle_toggle(bundle_name)
     BundlesOfFun.sync_bundle(bundle_name)
+    BundlesOfFun.refresh_run_screen()
     if BundlesOfFun.tab_content_box and G.ACTIVE_MOD_UI then
         local tabs = G.ACTIVE_MOD_UI.extra_tabs and G.ACTIVE_MOD_UI.extra_tabs()
         if tabs then
