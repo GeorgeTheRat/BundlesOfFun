@@ -1,13 +1,13 @@
+
+local function get_last_ante_hands()
+    return BOF.nc(G.GAME, "bof_last_ante_hands") or 0
+end
+
 BundlesOfFun.Joker {
     key = "muddy",
     name = "Muddy Joker",
     bundle = "jesters",
-    config = {
-        extra = {
-            mult_mod = 2,
-            hands = 0
-        } 
-    },
+    config = { extra = { mult_mod = 2 } },
     pos = { x = 10, y = 4 },
     attributes = { "mult" },
     cost = 4,
@@ -18,14 +18,14 @@ BundlesOfFun.Joker {
         return {
             vars = {
                 card.ability.extra.mult_mod,
-                card.ability.extra.hands * card.ability.extra.mult_mod
+                get_last_ante_hands() * card.ability.extra.mult_mod
             }
         }
     end,
     calculate = function(self, card, context)
         if context.joker_main then
             return {
-                mult = card.ability.extra.hands * card.ability.extra.mult_mod
+                mult = get_last_ante_hands() * card.ability.extra.mult_mod
             }
         end
     end,
@@ -40,7 +40,7 @@ BundlesOfFun.Joker {
                 }
             },
             calc_function = function(card)
-                card.joker_display_values.mult = card.ability.extra.hands * card.ability.extra.mult_mod
+                card.joker_display_values.mult = get_last_ante_hands() * card.ability.extra.mult_mod
             end
         }
     end

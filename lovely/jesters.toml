@@ -164,3 +164,19 @@ if next(SMODS.find_card("j_bof_jocker")) and self:is_rarity("Rare") then
 end
 -- patch end
 '''
+
+# muddy joker logic
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = '''G.GAME.voucher_restock = nil'''
+position = "before"
+match_indent = true
+payload = '''
+-- bof patch
+G.GAME.bof_last_ante_hands = 0
+for _, hand in pairs(G.GAME.hands) do
+    G.GAME.bof_last_ante_hands = G.GAME.bof_last_ante_hands + (hand.played_this_ante or 0)
+end
+-- patch end
+'''
