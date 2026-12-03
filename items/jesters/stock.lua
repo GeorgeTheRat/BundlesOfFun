@@ -163,7 +163,7 @@ BundlesOfFun.Joker {
         if BundlesOfFun.is_multiplayer_lobby_active() then
             return false
         end
-        for _, c in ipairs(G.deck.cards or {}) do
+        for _, c in ipairs(BOF.nc(G.deck, "cards") or {}) do
             if not c.debuff and next(SMODS.get_enhancements(c)) then
                 return true
             end
