@@ -2052,6 +2052,10 @@ return {
             }
         },
         Other = {
+            bof_printed_compat = {
+                name = "#1#",
+                text = { "{element:1}" }
+            },
             k_bof_grapes_next_chips = {
                 name = "Next Effect",
                 text = {

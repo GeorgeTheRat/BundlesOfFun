@@ -7,7 +7,7 @@ BundlesOfFun.Blind {
 	atlas = "blind",
 	boss = { showdown = true },
 	dollars = 8,
-	boss_colour = HEX("39869e"),
+	boss_colour = HEX("39759e"),
 	calculate = function(self, blind, context)
 		if blind.disabled then return end
 
