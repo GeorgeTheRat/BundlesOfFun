@@ -23,5 +23,23 @@ BundlesOfFun.Joker {
                 }
             end
         end
+    end,
+    joker_display_def = function()
+        return {
+            text = {
+                {
+                    border_nodes = {
+                        {
+                            ref_table = "card.joker_display_values",
+                            ref_value = "xmult",
+                            retrigger_type = "*"
+                        }
+                    }
+                }
+            },
+            calc_function = function(card)
+                card.joker_display_values.xmult = "X" .. card.ability.extra.xmult .. "?"
+            end
+        }
     end
 }
