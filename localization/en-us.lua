@@ -1061,7 +1061,7 @@ return {
                 name = "Calendar",
                 text = {
                     "{C:attention}+#1#{} shop slot#<s>1#, decreases by",
-                    "{C:red}-#2#{} when a {C:attention}purchase{} is made",
+                    "{C:red}-#2#{} when a card is {C:attention}purchased",
                     "Resets when {C:attention}shop{} is exited"
                 }
             },

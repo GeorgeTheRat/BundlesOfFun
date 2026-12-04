@@ -49,7 +49,7 @@ BundlesOfFun.Joker {
                 card.ability.extra.shop_ended = nil
             end
         end
-        if context.buying_card and context.card ~= card and card.ability.extra.shop_size > 0 then
+        if context.buying_card and not context.buying_self and context.card.ability.set ~= "Voucher" and card.ability.extra.shop_size > 0 then
             local size_change = math.min(
                 -card.ability.extra.shop_size_mod,
                 (card.ability.extra.shop_size_mod - card.ability.extra.shop_size) + 1
