@@ -105,7 +105,7 @@ BundlesOfFun.Joker {
                 for _, other_joker in ipairs(G.jokers.cards) do
                     if other_joker ~= card and other_joker:is_rarity("Common") then
                         local def = JokerDisplay.Definitions[other_joker.config.center.key]
-                        if def and def.mod_function then
+                        if BOF.nc(def, "mod_function") then
                             local modifiers = def.mod_function(card, other_joker)
                             if modifiers and type(modifiers) == "table" then
                                 for k, v in pairs(modifiers) do
@@ -124,12 +124,34 @@ BundlesOfFun.Joker {
                 for _, other_joker in ipairs(G.jokers.cards) do
                     if other_joker ~= card and other_joker:is_rarity("Common") then
                         local def = JokerDisplay.Definitions[other_joker.config.center.key]
-                        if def and def.retrigger_function then
+                        if BOF.nc(def, "retrigger_function") then
                             total_retriggers = total_retriggers + (def.retrigger_function(card, scoring_hand, held_in_hand, other_joker) or 0)
                         end
                     end
                 end
                 return total_retriggers
+            end,
+            get_blueprint_joker = function(card)
+                if BOF.nc(card, "joker_display_values", "blueprint_ability_joker") then
+                    return card.joker_display_values.blueprint_ability_joker
+                end
+                local common_jokers = {}
+                for _, other_joker in ipairs(G.jokers.cards) do
+                    if other_joker ~= card and other_joker:is_rarity("Common") then
+                        local def = JokerDisplay.Definitions[other_joker.config.center.key]
+                        if def and (def.text or def.reminder_text or def.extra) then
+                            table.insert(common_jokers, other_joker)
+                        end
+                    end
+                end
+                if #common_jokers > 0 then
+                    local cycle_index = BOF.nc(card, "joker_display_values", "cycle_index") or 1
+                    if cycle_index > #common_jokers then
+                        cycle_index = 1
+                    end
+                    return common_jokers[cycle_index]
+                end
+                return nil
             end
         }
     end
