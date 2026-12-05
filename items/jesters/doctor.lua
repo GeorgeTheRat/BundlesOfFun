@@ -5,7 +5,7 @@ BundlesOfFun.Joker {
     pos = { x = 10, y = 3 },
     attributes = { "xmult", "scaling", "reset", "economy", "hands", "sell_value" },
     cost = 6,
-    rarity = 1,
+    rarity = 2,
     blueprint_compat = true,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
