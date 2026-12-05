@@ -471,7 +471,7 @@ return {
                 text = {
                     "When a Joker is {C:attention}sold{},",
                     "this Joker gains {C:attention}double",
-                    "its sell value as {C:chips}+Chips",
+                    "its {C:attetion}sell value{} as {C:chips}+Chips",
                     "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chip#<s>1#)"
                 }
             },
@@ -785,7 +785,16 @@ return {
             j_bof_doctor = {
                 name = "Doctor",
                 text = {
-                    ""
+                    {
+                        "{C:blue}Hands {C:attention}remaining{} at end of round",
+                        "{C:attention}instead{} add to this Joker's {C:attention}sell value"
+                    },
+                    {
+                        "When hand is played, this Joker's",
+                        "{C:attention}sell value{} is {C:attention}reset{} and gives",
+                        "{C:white,X:mult}XMult{} equal to sell value {C:red}lost",
+                        "{C:inactive}(Currently {C:white,X:mult}X#1#{C:inactive} Mult)"
+                    }
                 }
             },
             j_bof_printed = {

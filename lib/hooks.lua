@@ -633,6 +633,22 @@ G.FUNCS.evaluate_round = function()
         G.GAME.bof_resistance_active = nil
         return
     end
+    local has_doctor = false
+    if G.jokers and G.jokers.cards then
+        for _, joker in ipairs(G.jokers.cards) do
+            if joker.config.center.key == "j_bof_doctor" then
+                has_doctor = true
+                break
+            end
+        end
+    end
+    if has_doctor then
+        local original_no_extra_hand_money = G.GAME.modifiers.no_extra_hand_money
+        G.GAME.modifiers.no_extra_hand_money = true
+        original_evaluate_round()
+        G.GAME.modifiers.no_extra_hand_money = original_no_extra_hand_money
+        return
+    end
     return original_evaluate_round()
 end
 
