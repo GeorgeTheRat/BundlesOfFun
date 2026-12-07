@@ -49,5 +49,8 @@ BundlesOfFun.Consumable {
                 card.ability.hooked = nil
             end
         end
+    end,
+    joker_display_def = function()
+        return BundlesOfFun.fish_joker_display_def("xmult")
     end
 }
