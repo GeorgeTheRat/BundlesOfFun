@@ -228,7 +228,7 @@ local files = {
             "beltrame",
             "white",
             "alder",
-            "jung",
+            "valdo",
             "kay"
         }, directory = "items/fables/"
     },

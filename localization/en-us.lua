@@ -1331,8 +1331,8 @@ return {
                     "{E:1,s:1.3}?????"
                 }
             },
-            j_bof_jung = {
-                name = "Jung",
+            j_bof_valdo = {
+                name = "Valdo",
                 text = {
                     "{C:attention}Other{} Jokers each give",
                     "an additional {C:white,X:mult}X#1#{} Mult",
