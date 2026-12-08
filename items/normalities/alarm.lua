@@ -18,7 +18,10 @@ BundlesOfFun.Joker {
     loc_vars = function(self, info_queue, card)
         return {
             key = (G.GAME.bof_total_hands_played or 0) % 2 == 1 and "j_bof_alarm_active" or "j_bof_alarm_inactive",
-            vars = { card.ability.extra.xmult }
+            vars = {
+                card.ability.extra.xmult,
+                (G.GAME.bof_total_hands_played or 0) % 2 == 1 and localize("k_active_ex") or localize("k_inactive_el")
+            }
         }
     end,
     calculate = function(self, card, context)

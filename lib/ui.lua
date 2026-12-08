@@ -47,7 +47,7 @@ if JokerDisplay and type(JokerDisplay.get_display_areas) == "function" then
     local original_get_display_areas = JokerDisplay.get_display_areas
     function JokerDisplay.get_display_areas()
         local areas = original_get_display_areas()
-        if G.consumeables and not table.contains(areas, G.consumeables) then
+        if G.consumeables and not BOF.contains(areas, G.consumeables) then
             areas[#areas + 1] = G.consumeables
         end
         return areas

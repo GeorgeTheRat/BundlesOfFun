@@ -5,6 +5,7 @@
 We try to keep vanilla balancing *in mind*, but we don't let that limit our ideas or shorten our scopes; this is a mod that is not meant to be forgotten!
 
 ## Bundles
+
 - ***1. Appetizers*** (Food Jokers, like Popcorn)  - **12 Jokers**
 - ***2. Jesters*** (Regular, characterized jokers, like Chaos the Clown)  - **44 Jokers**
 - ***3. Normalities*** (Real life cards; Driver's License, Business Card, etc.)  - **9 Jokers**

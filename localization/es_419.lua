@@ -960,7 +960,7 @@ return {
                 text = {
                     "{X:mult,C:white}X#1#{} Multi cada",
                     "{C:attention}otra{} mano",
-                    "{C:inactive}Inactivo...",
+                    "{C:inactive}#2#",
                 }
             },
             j_bof_alarm_active = {
@@ -968,7 +968,7 @@ return {
                 text = {
                     "{X:mult,C:white}X#1#{} Multi cada",
                     "{C:attention}otra{} mano",
-                    "{C:inactive,E:bof_alarm}¡Activo!",
+                    "{C:inactive,E:bof_alarm}#2#",
                 }
             },
             j_bof_keyboard = {
@@ -2186,8 +2186,8 @@ return {
         dictionary = {
             bof_green_common = "común verde",
             b_fish_cards = "Cartas de Pez",
-            k_active_ex = "¡Activo!",
             k_inactive_el = "Inactivo...",
+            k_active_ex = "¡Activo!",
             k_ready_ex = "¡Listo!",
             k_destroyed_ex = "¡Destruido!",
             k_transformed_ex = "¡Transformado!",

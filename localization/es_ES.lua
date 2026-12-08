@@ -960,7 +960,7 @@ return {
                 text = {
                     "{X:mult,C:white}X#1#{} Multi cada",
                     "{C:attention}otra{} mano",
-                    "{C:inactive}Inactivo...",
+                    "{C:inactive}#2#",
                 }
             },
             j_bof_alarm_active = {
@@ -968,7 +968,7 @@ return {
                 text = {
                     "{X:mult,C:white}X#1#{} Multi cada",
                     "{C:attention}otra{} mano",
-                    "{C:inactive,E:bof_alarm}¡Activo!",
+                    "{C:inactive,E:bof_alarm}#2#",
                 }
             },
             j_bof_keyboard = {

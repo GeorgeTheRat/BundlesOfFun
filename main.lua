@@ -12,12 +12,17 @@ BundlesOfFun.mod_config = SMODS.current_mod.config
 -- nil check function
 function BOF.nc(value, ...)
     for i = 1, select("#", ...) do
-        if value == nil or type(value) ~= "table" then
-            return nil
-        end
+        if value == nil or type(value) ~= "table" then return nil end
         value = value[select(i, ...)]
     end
     return value
+end
+
+---checks if an argument is present in a list
+function BOF.contains(arg, list)
+    for _, _arg in pairs(list) do
+        if arg == _arg then return true end
+    end
 end
 
 -- suit shade base function
