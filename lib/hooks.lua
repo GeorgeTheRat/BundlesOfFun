@@ -1047,6 +1047,15 @@ function BundlesOfFun.create_fish_pack_card(fish_set, key_append, pack_card_inde
     }
 end
 
+local add_to_deck_ref = Card.add_to_deck
+function Card:add_to_deck(from_debuff)
+    local center = BOF.nc(self.config, "center")
+    if not from_debuff and G.GAME and center and center.set == "Fish" and center.unlocked == false then
+        unlock_card(center)
+    end
+    return add_to_deck_ref(self, from_debuff)
+end
+
 -- gnocchi logic
 local original_card_sell_card = Card.sell_card
 function Card:sell_card(...)
