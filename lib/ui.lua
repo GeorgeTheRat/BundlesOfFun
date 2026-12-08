@@ -28,14 +28,10 @@ function BundlesOfFun.fish_joker_display_def(effect)
             return changed
         end
     }
-    if effect == "chips" then
-        definition.text = { { ref_table = "card.ability.extra", ref_value = "chips", signed = true, colour = G.C.CHIPS } }
-    elseif effect == "mult" then
-        definition.text = { { ref_table = "card.ability.extra", ref_value = "mult", signed = true, colour = G.C.MULT } }
-    elseif effect == "xmult" then
-        definition.text = { { border_nodes = { { ref_table = "card.ability.extra", ref_value = "xmult", signed = "X", retrigger_type = "^" } } } }
-    elseif effect == "dollars" then
-        definition.text = { { ref_table = "card.ability.extra", ref_value = "dollars", signed = "$", colour = G.C.MONEY } }
+    if effect == "chips" then definition.text = { { ref_table = "card.ability.extra", ref_value = "chips", signed = true, colour = G.C.CHIPS } }
+    elseif effect == "mult" then definition.text = { { ref_table = "card.ability.extra", ref_value = "mult", signed = true, colour = G.C.MULT } }
+    elseif effect == "xmult" then definition.text = { { border_nodes = { { ref_table = "card.ability.extra", ref_value = "xmult", signed = "X", retrigger_type = "^" } } } }
+    elseif effect == "dollars" then definition.text = { { ref_table = "card.ability.extra", ref_value = "dollars", signed = "$", colour = G.C.MONEY } }
     elseif effect == "balance_percent" then
         definition.text = { {
             border_nodes = {
@@ -51,12 +47,7 @@ if JokerDisplay and type(JokerDisplay.get_display_areas) == "function" then
     local original_get_display_areas = JokerDisplay.get_display_areas
     function JokerDisplay.get_display_areas()
         local areas = original_get_display_areas()
-        if G.consumeables then
-            for _, area in ipairs(areas) do
-                if area == G.consumeables then
-                    return areas
-                end
-            end
+        if G.consumeables and not table.contains(areas, G.consumeables) then
             areas[#areas + 1] = G.consumeables
         end
         return areas
@@ -65,24 +56,25 @@ end
 if JokerDisplay and type(CardArea.draw) == "function" then
     local original_cardarea_draw = CardArea.draw
     function CardArea:draw(...)
-        if self ~= G.consumeables or not JokerDisplay.config or not JokerDisplay.config.joker_count
-            or G.OVERLAY_MENU then
+        local show_count = self == G.consumeables and JokerDisplay.config
+            and JokerDisplay.config.joker_count and not G.OVERLAY_MENU
+        if not show_count then
             return original_cardarea_draw(self, ...)
         end
-        local area_uibox = BOF.nc(self, "children", "area_uibox")
-        if area_uibox then
-            area_uibox.FRAME.DRAW = G.FRAMES.DRAW
-        end
-        local ui_root = BOF.nc(area_uibox, "UIRoot")
-        if ui_root and self.states.visible then
-            local container_row = ui_root.children[1]
+        local area_uibox = self.children and self.children.area_uibox
+        if area_uibox and area_uibox.FRAME then area_uibox.FRAME.DRAW = G.FRAMES.DRAW end
+        local ui_root = area_uibox and area_uibox.UIRoot
+        local children = ui_root and ui_root.children
+        if children and self.states.visible then
+            local container_row = children[1]
             if container_row and container_row.draw_self then
                 container_row:draw_self()
             end
         end
         local result = original_cardarea_draw(self, ...)
-        if ui_root and self.states.visible then
-            for _, child in ipairs(BOF.nc(ui_root, "children", 2, "children") or {}) do
+        if children and self.states.visible then
+            local count_row = children[2]
+            for _, child in ipairs(count_row and count_row.children or {}) do
                 if child.draw_self then
                     child:draw_self()
                 end
