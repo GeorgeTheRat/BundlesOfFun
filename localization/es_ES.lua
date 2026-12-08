@@ -1294,8 +1294,8 @@ return {
                     "{E:1,s:1.3}?????"
                 },
             },
-            j_bof_jung = {
-                name = "Jung",
+            j_bof_valdo = {
+                name = "Valdo",
                 text = {
                     "Los {C:attention}otros{} Comodines otorgan",
                     "{C:white,X:mult}X#1#{} Multi adicional",
