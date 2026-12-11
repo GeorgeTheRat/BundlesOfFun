@@ -26,7 +26,7 @@ BundlesOfFun.Joker {
             })
             card:set_cost()
         end
-        if context.end_of_round and not context.main_eval and not context.blueprint then
+        if context.end_of_round and context.main_eval and not context.blueprint then
             local hand_value = 0
             if not G.GAME.modifiers.no_extra_hand_money then
                 hand_value = (G.GAME.current_round.hands_left or 0) * (G.GAME.modifiers.money_per_hand or 1)
