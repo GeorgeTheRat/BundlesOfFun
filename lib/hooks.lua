@@ -652,33 +652,14 @@ G.FUNCS.evaluate_round = function()
     return original_evaluate_round()
 end
 
--- dense: clears the bof_dense_marked flag from every card in G.play/G.hand/
--- G.discard/G.deck (wherever a marked card from a previous hand might now
--- be), un-debuffing it via SMODS.recalc_debuff on the way. Deliberately does
--- NOT track "the current target" via a card reference in G.GAME (see
--- items/enemies/dense.lua for why); shared with dense.lua's
--- blind_defeated/blind_disabled cleanup.
-function BundlesOfFun.dense_clear_marks()
-    for _, area in ipairs({ G.deck, G.hand, G.play, G.discard }) do
-        if BOF.nc(area, "cards") then
-            for _, card in ipairs(area.cards) do
-                if card.ability and card.ability.bof_dense_marked then
-                    card.ability.bof_dense_marked = nil
-                    SMODS.recalc_debuff(card)
-                end
-            end
-        end
-    end
-end
-
--- random & dense: both need G.play.cards to already contain the full played
+-- random: needs G.play.cards to already contain the full played
 -- hand. context.press_play fires as soon as Blind:press_play() is called, but
 -- that happens synchronously right after queuing the (delayed/animated)
 -- draw_card events that move cards from G.hand to G.play - those haven't
 -- resolved yet, so G.play.cards can still be empty or partial at that point.
 -- G.FUNCS.evaluate_play is the first point after that where G.play.cards is
--- guaranteed to be the complete, final played hand, so both blinds hook it
--- here instead of using their own calculate() for this part.
+-- guaranteed to be the complete, final played hand, so the blind hooks it
+-- here instead of using its own calculate() for this part.
 local original_evaluate_play = G.FUNCS.evaluate_play
 G.FUNCS.evaluate_play = function(e)
     local blind_center = BOF.nc(G.GAME, "blind", "config", "blind")
@@ -748,22 +729,6 @@ G.FUNCS.evaluate_play = function(e)
                 G.E_MANAGER:add_event(Event(shuffle_events[i]), "base", true)
             end
             return
-        elseif blind_center.key == "bl_bof_dense" then
-            BundlesOfFun.dense_clear_marks()
-            local _, _, _, scoring_hand = G.FUNCS.get_poker_hand_info(G.play.cards)
-            local target = nil
-            for _, card in ipairs(G.play.cards) do
-                if SMODS.in_scoring(card, scoring_hand) then
-                    target = card
-                    break
-                end
-            end
-            if target then
-                target.ability.bof_dense_marked = true
-                SMODS.recalc_debuff(target)
-                target:juice_up()
-                G.GAME.blind:wiggle()
-            end
         end
     end
     return original_evaluate_play(e)
