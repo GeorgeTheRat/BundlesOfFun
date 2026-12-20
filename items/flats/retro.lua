@@ -2,7 +2,7 @@ BundlesOfFun.Back {
 	key = "retro",
     name = "Retro Deck",
     bundle = "flats",
-    config = { extra = { levels = 3 } },
+    config = { extra = { levels = 2 } },
 	pos = { x = 7, y = 0 },
     attributes = { "hand_type", "hand_level", "skip" },
     unlocked = false,

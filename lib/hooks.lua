@@ -904,7 +904,7 @@ G.FUNCS.skip_blind = function(e)
                 if #pool > 0 then
                     SMODS.upgrade_poker_hands({
                         hands = pool[1].name,
-                        level_up = BOF.nc(back, "effect", "center", "config", "extra", "levels") or 3,
+                        level_up = BOF.nc(back, "effect", "center", "config", "extra", "levels") or 2,
                         from = G.deck.cards[1] or G.deck
                     })
                 end

@@ -1433,7 +1433,7 @@ return {
                 text = {
                     "Increase the level",
                     "of your {C:attention}most played",
-                    "{C:attention}poker hand #1#{} times",
+                    "{C:attention}poker hand #1#{} time#<s>1#",
                     "when {C:attention}Blind{} is skipped"
                 },
                 unlock = {
