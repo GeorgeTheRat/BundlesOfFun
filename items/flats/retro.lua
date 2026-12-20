@@ -2,13 +2,13 @@ BundlesOfFun.Back {
 	key = "retro",
     name = "Retro Deck",
     bundle = "flats",
-    config = { extra = { hands = 4 } },
+    config = { extra = { levels = 3 } },
 	pos = { x = 7, y = 0 },
     attributes = { "hand_type", "hand_level", "skip" },
     unlocked = false,
 	atlas = "deck",
     loc_vars = function(self)
-		return { vars = { self.config.extra.hands } }
+		return { vars = { self.config.extra.levels } }
 	end,
     check_for_unlock = function(self, args)
         if args.type == "hand" and BOF.nc(G.GAME, "hands") then

@@ -1431,8 +1431,9 @@ return {
             b_bof_retro = {
                 name = "Retro Deck",
                 text = {
-                    "Increase the level of",
-                    "{C:attention}#1#{} random {C:attention}poker hands",
+                    "Increase the level",
+                    "of your {C:attention}most played",
+                    "{C:attention}poker hand #1#{} times",
                     "when {C:attention}Blind{} is skipped"
                 },
                 unlock = {

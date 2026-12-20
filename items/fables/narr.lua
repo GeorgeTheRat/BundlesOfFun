@@ -97,7 +97,7 @@ function Game:start_run(args)
     G.E_MANAGER:add_event(Event({
         func = function()
             G.GAME.bof_narr_card = G.GAME.bof_narr_card or {}
-            G.GAME.bof_narr_card.suit = pseudorandom_element({ "Spades", "Hearts", "Clubs", "Diamonds" }, "j_bof_narr")
+            G.GAME.bof_narr_card.suit = pseudorandom_element({ "Spades", "Hearts", "Clubs", "Diamonds" }, "bof_narr")
             return true
         end,
         blocking = false

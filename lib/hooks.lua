@@ -821,7 +821,6 @@ function G.FUNCS.skip_booster(e)
     return original_skip_booster(e)
 end
 
--- retro deck logic
 -- tiny/particle/air blinds can make upcoming blinds unskippable
 -- the skip button UI consults these to hide the skip button (and reward) for
 -- blinds that cannot be skipped
@@ -865,6 +864,7 @@ function create_UIBox_blind_tag(blind_choice, run_info)
     return original_create_UIBox_blind_tag(blind_choice, run_info)
 end
 
+-- retro deck logic
 local original_skip_blind = G.FUNCS.skip_blind
 G.FUNCS.skip_blind = function(e)
     local blind_on_deck = BOF.nc(G.GAME, "blind_on_deck")
@@ -879,19 +879,34 @@ G.FUNCS.skip_blind = function(e)
     original_skip_blind(e)
     local back = BOF.nc(G.GAME, "selected_back")
     if BOF.nc(back, "effect", "center", "key") == "b_bof_retro" then
-        local amount = BOF.nc(back, "effect", "center", "config", "extra", "hands") or 4
         G.E_MANAGER:add_event(Event({
             trigger = "immediate",
             func = function()
-                local pool = {}
-                for hand_name, hand_data in pairs(G.GAME.hands) do
-                    if hand_data.visible then pool[#pool + 1] = hand_name end
+                local hand_indices, pool = {}, {}
+                for i, hand_name in ipairs(G.handlist) do
+                    hand_indices[hand_name] = i
                 end
-                local picks = math.min(amount, #pool)
-                for _ = 1, picks do
-                    local idx = pseudorandom(pseudoseed("b_bof_retro"), 1, #pool)
-                    local hand = table.remove(pool, idx)
-                    level_up_hand(G.deck.cards[1] or G.deck, hand, nil, 1)
+                for hand_name, hand_data in pairs(G.GAME.hands) do
+                    if hand_data.visible then
+                        pool[#pool + 1] = {
+                            name = hand_name,
+                            played = hand_data.played or 0,
+                            index = hand_indices[hand_name] or 0
+                        }
+                    end
+                end
+                table.sort(pool, function(a, b)
+                    if a.played ~= b.played then
+                        return a.played > b.played
+                    end
+                    return a.index > b.index
+                end)
+                if #pool > 0 then
+                    SMODS.upgrade_poker_hands({
+                        hands = pool[1].name,
+                        level_up = BOF.nc(back, "effect", "center", "config", "extra", "levels") or 3,
+                        from = G.deck.cards[1] or G.deck
+                    })
                 end
                 return true
             end
