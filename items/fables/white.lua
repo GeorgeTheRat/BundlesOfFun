@@ -2,8 +2,8 @@ BundlesOfFun.Joker {
     key = "white",
     name = "White",
     bundle = "fables",
-    -- pos = { x = 12, y = 6 },
-    -- soul_pos = { x = 12, y = 7 },
+    pos = { x = 10, y = 6 },
+    soul_pos = { x = 10, y = 7 },
     config = {
         extra = {
             hands = 1,
@@ -15,7 +15,7 @@ BundlesOfFun.Joker {
     rarity = 4,
     unlocked = false,
     blueprint_compat = true,
-    atlas = "placeholder",
+    atlas = "joker",
     loc_vars = function(self, info_queue, card)
         return {
             vars = {
