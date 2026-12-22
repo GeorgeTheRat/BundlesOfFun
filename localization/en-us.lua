@@ -791,8 +791,8 @@ return {
                     },
                     {
                         "When hand is played, this Joker's",
-                        "{C:attention}sell value{} is {C:attention}reset{} and gives",
-                        "{C:white,X:mult}XMult{} equal to sell value {C:red}lost",
+                        "{C:attention}sell value{} is {C:attention}reset{} and {C:white,X:mult}XMult",
+                        "is given equal to {C:attention}sell value {C:red}lost",
                         "{C:inactive}(Currently {C:white,X:mult}X#1#{C:inactive} Mult)"
                     }
                 }

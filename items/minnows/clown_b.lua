@@ -32,7 +32,7 @@ BundlesOfFun.Consumable {
                             key_append = "bof_clown_b"
                         }
                         new_card:start_materialize()
-                        G.GAME.joker_buffer = 0
+                        G.GAME.joker_buffer = math.max(0, G.GAME.joker_buffer - 1)
                         return true
                     end
                 }))

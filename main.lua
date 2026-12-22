@@ -1,6 +1,5 @@
 -- initialize mod namespace and config
 if not BundlesOfFun then BundlesOfFun = {} end
-SMODS.BundlesOfFun = BundlesOfFun
 BOF = BundlesOfFun
 
 BundlesOfFun.config = SMODS.current_mod.config or {}
@@ -18,7 +17,7 @@ function BOF.nc(value, ...)
     return value
 end
 
----checks if an argument is present in a list
+-- checks if an argument is present in a list
 function BOF.contains(arg, list)
     for _, _arg in pairs(list) do
         if arg == _arg then return true end

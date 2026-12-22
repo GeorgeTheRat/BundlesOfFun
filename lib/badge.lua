@@ -1,9 +1,10 @@
--- bundle information: names and colors
 -- i'm smart i know that word
 -- pneumonoultramicroscopicsilicovolcanoconiosis
 
 -- the first comment was changed and i don't remember what smart word it was
 -- i'm bundling it
+
+-- bundle information: names and colors
 local BUNDLES = {
     appetizers = { name = "Appetizers", color = G.C.bof_appetizers },
     jesters = { name = "Jesters", color = G.C.bof_jesters },
