@@ -301,6 +301,7 @@ end
 if BOF.nc(G.FUNCS, "start_run") then
     local original_start_run = G.FUNCS.start_run
     G.FUNCS.start_run = function(...)
+        BundlesOfFun.sync_all_bundles()
         BundlesOfFun.sync_all_crossmods()
         return original_start_run(...)
     end
@@ -323,28 +324,6 @@ end
 function BundlesOfFun.on_bundle_toggle(bundle_name)
     BundlesOfFun.sync_bundle(bundle_name)
     BundlesOfFun.refresh_run_screen()
-    if BundlesOfFun.tab_content_box and G.ACTIVE_MOD_UI then
-        local tabs = G.ACTIVE_MOD_UI.extra_tabs and G.ACTIVE_MOD_UI.extra_tabs()
-        if tabs then
-            local active_idx = 1
-            if BundlesOfFun.tab_content_box.parent and BundlesOfFun.tab_content_box.parent.children then
-                for _, sibling in ipairs(BundlesOfFun.tab_content_box.parent.children) do
-                    if sibling ~= BundlesOfFun.tab_content_box and sibling.children then
-                        for _, btn in ipairs(sibling.children) do
-                            if btn.config and btn.config.chosen then
-                                active_idx = btn.config.tab_index or active_idx
-                            end
-                        end
-                    end
-                end
-            end
-            local tab_def = tabs[active_idx]
-            if tab_def and tab_def.tab_definition_function then
-                BundlesOfFun.tab_content_box.config.object = UIBox(tab_def.tab_definition_function())
-                BundlesOfFun.tab_content_box:recalculate()
-            end
-        end
-    end
 end
 
 function BundlesOfFun.on_crossmod_toggle()
@@ -364,27 +343,6 @@ if G.FUNCS.exit_mods then
         BundlesOfFun.on_exit_mods()
         return original_exit_mods(e)
     end
-end
-
--- Replace the raw bundles config table with a proxy that fires on_bundle_toggle
--- whenever a value changes. This keeps the existing create_toggle UI working unchanged.
-do
-    local original = BundlesOfFun.config.bundles
-    local proxy = {}
-    for k, v in pairs(original) do
-        proxy[k] = v
-    end
-    setmetatable(proxy, {
-        __index = original,
-        __newindex = function(t, k, v)
-            original[k] = v
-            rawset(t, k, v)
-            if type(k) == "string" then
-                BundlesOfFun.on_bundle_toggle(k)
-            end
-        end
-    })
-    BundlesOfFun.config.bundles = proxy
 end
 
 return true

@@ -4,7 +4,7 @@ BundlesOfFun.Back {
     bundle = "flats",
     config = { extra = { cards = 4 } },
     pos = { x = 3, y = 0 },
-    attributes = { "generation", "destroy_card", "playing_card" },
+    attributes = { "generation", "playing_card", "boss_blind" },
     unlocked = false,
     atlas = "deck",
     loc_vars = function(self)

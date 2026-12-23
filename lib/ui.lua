@@ -343,6 +343,9 @@ local function bundle_toggle(item, colour)
             label_scale = 0.4,
             ref_table = BundlesOfFun.config.bundles,
             ref_value = item,
+            callback = function()
+                BundlesOfFun.on_bundle_toggle(item)
+            end,
             align = "cm"
         }
     }}
