@@ -8,7 +8,7 @@
   "version": "0.8.0-alpha",
   "icon_path": "icon.png",
   "dependencies": [
-    "Steamodded (>=26.824.0~dev-d)"
+    "Steamodded (>=26.1212.0~dev-a)"
   ],
   "conflicts": [
     "JokerDisplay (<<2.0.0)"

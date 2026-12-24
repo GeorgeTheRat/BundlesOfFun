@@ -2225,6 +2225,7 @@ return {
             bof_most_common_suit = "(palo más común de la baraja)",
 
             bof_bof = "Bundles Of Fun",
+            bof_bod = "Bundles Of Dih",
             bof_appetizers = "Aperitivos",
             bof_jesters = "Bufones",
             bof_artisans = "Artesanos",

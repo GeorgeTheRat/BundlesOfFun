@@ -24,22 +24,17 @@ BundlesOfFun.Joker {
 			-- and a_partridge_in_a_pear_tree
             local tag_key = context.blind.key == "bl_small" and "tag_handy" or context.blind.key == "bl_big" and "tag_garbage" or nil
             if tag_key then
+                SMODS.create_tag({ key = tag_key, silent = true })
+                play_sound("generic1", 0.9 + math.random() * 0.1, 0.8)
+                seven_swans_a_swimming:juice_up(0.3, 0.5)
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        add_tag(Tag(tag_key))
-                        play_sound("generic1")
-                        seven_swans_a_swimming:juice_up(0.3, 0.5)
-                        G.E_MANAGER:add_event(Event({
-                            func = function()
-                                for i = 1, #G.GAME.tags do
-                                    local tag = G.GAME.tags[i]
-                                    if tag.key == tag_key then
-                                        tag:apply_to_run({ type = "immediate" })
-                                    end
-                                end
-                                return true
+                        for i = 1, #G.GAME.tags do
+                            local tag = G.GAME.tags[i]
+                            if tag.key == tag_key then
+                                tag:apply_to_run({ type = "immediate" })
                             end
-                        }))
+                        end
                         return true
                     end
                 }))

@@ -35,7 +35,7 @@ BundlesOfFun.Joker {
             if other_card:is_suit("Spades") then
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        add_tag(Tag("tag_polychrome"))
+                        SMODS.create_tag({ key = "tag_polychrome", immediate = true, silent = true })
                         juice()
                         return true
                     end
@@ -46,7 +46,7 @@ BundlesOfFun.Joker {
             if other_card:is_suit("Hearts") and card.ability.extra.count < card.ability.extra.max then
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        add_tag(Tag("tag_garbage"))
+                        SMODS.create_tag({ key = "tag_garbage", immediate = true, silent = true })
                         juice()
                         return true
                     end
@@ -57,7 +57,7 @@ BundlesOfFun.Joker {
             if other_card:is_suit("Clubs") and card.ability.extra.count < card.ability.extra.max then
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        add_tag(Tag("tag_orbital"))
+                        SMODS.create_tag({ key = "tag_orbital", immediate = true, silent = true })
                         juice()
                         return true
                     end
@@ -68,7 +68,7 @@ BundlesOfFun.Joker {
             if other_card:is_suit("Diamonds") and card.ability.extra.count < card.ability.extra.max then
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        add_tag(Tag("tag_standard"))
+                        SMODS.create_tag({ key = "tag_standard", immediate = true, silent = true })
                         juice()
                         return true
                     end

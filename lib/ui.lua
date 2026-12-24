@@ -395,7 +395,7 @@ SMODS.current_mod.extra_tabs = function()
                                         label_scale = 0.35,
                                         ref_table = BundlesOfFun.config,
                                         ref_value = "crossmod",
-                                        callback = BundlesOfFun.on_crossmod_toggle,
+                                        callback = BundlesOfFun.sync_all_crossmods,
                                         align = "cm"
                                     }
                                 }}

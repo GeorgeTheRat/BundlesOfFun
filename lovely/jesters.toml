@@ -92,19 +92,6 @@ end
 -- patch end
 '''
 
-# make fnesen ignore debuff localizationally (i just made that word up)
-[[patches]]
-[patches.pattern]
-target = '=[SMODS _ "src/game_object.lua"]'
-pattern = '''if specific_vars and specific_vars.debuffed and not res.replace_debuff then'''
-position = "at"
-match_indent = true
-payload = '''
--- bof patch
-if specific_vars and specific_vars.debuffed and not res.replace_debuff and self.config and self.config.center and self.config.center.key ~= "j_bof_fnesen" then
--- patch end
-'''
-
 # let jd debuff boxes bypass usual display check
 [[patches]]
 [patches.pattern]

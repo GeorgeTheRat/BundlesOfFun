@@ -15,7 +15,10 @@ BundlesOfFun.Joker {
     blueprint_compat = false,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.xmult } }
+        return {
+            no_debuffed_description = true,
+            vars = { card.ability.extra.xmult }
+        }
     end,
     calculate = function(self, card, context)
         if BOF.nc(context, "debuff_card", "area") == G.jokers and BOF.nc(context, "debuff_card", "ability", "fnesen_chosen") then

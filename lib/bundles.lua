@@ -326,10 +326,6 @@ function BundlesOfFun.on_bundle_toggle(bundle_name)
     BundlesOfFun.refresh_run_screen()
 end
 
-function BundlesOfFun.on_crossmod_toggle()
-    BundlesOfFun.sync_all_crossmods()
-end
-
 -- refresh tallies when mod overlay closes
 function BundlesOfFun.on_exit_mods()
     BundlesOfFun.sync_all_crossmods()

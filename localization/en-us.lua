@@ -1348,12 +1348,16 @@ return {
             b_bof_embroidered = {
                 name = "Embroidered Deck",
                 text = {
-                    "Start with {C:attention}#1#{} random",
-                    "{C:attention}ranks{} missing from deck",
-                    "When {C:attention}Boss Blind{} is defeated,",
-                    "add a {C:attention}full set{} of a",
-                    "random {C:attention}rank{} to deck",
-                    "{C:inactive,s:0.8}(ex: {C:attention,s:0.8}K of Spades{C:inactive,s:0.8}, {C:attention,s:0.8}Hearts{C:inactive,s:0.8}, {C:attention,s:0.8}Clubs{C:inactive,s:0.8}, and {C:attention,s:0.8}Diamonds{C:inactive,s:0.8})"
+                    {
+                        "Start with {C:attention}#1#{} random",
+                        "{C:attention}ranks{} missing from deck"
+                    },
+                    {
+                        "When {C:attention}Boss Blind{} is defeated,",
+                        "add a {C:attention}full set{} of a",
+                        "random {C:attention}rank{} to deck",
+                        "{C:inactive,s:0.8}(ex: {C:attention,s:0.8}K of Spades{C:inactive,s:0.8}, {C:attention,s:0.8}Hearts{C:inactive,s:0.8}, {C:attention,s:0.8}Clubs{C:inactive,s:0.8}, and {C:attention,s:0.8}Diamonds{C:inactive,s:0.8})"
+                    }
                 },
                 unlock = {
                     "Have {C:attention}80{} or more",
@@ -1389,12 +1393,17 @@ return {
             b_bof_fossilized = {
                 name = "Fossilized Deck",
                 text = {
-                    "Earn an additional {C:money}$#1#{} at end",
-                    "of round per held {C:attention}consumable",
-                    "{C:attention}Consumables{} in shop may",
-                    "rarely appear {C:dark_edition,T:e_negative}Negative"
-                    -- to be used instead when steamodded fixes a bug with T_vars not functioning
-                    -- "rarely appear {C:dark_edition,T:bof_negative_consumable,T_vars=1}Negative"
+                    {
+                        "Earn an additional {C:money}$#1#",
+                        "at end of round for",
+                        "each held {C:attention}consumable"
+                    },
+                    {
+                        "{C:attention}Consumables{} in shop may",
+                        "rarely appear {C:dark_edition,T:e_negative}Negative"
+                        -- to be used instead when steamodded fixes a bug with T_vars not functioning
+                        -- "rarely appear {C:dark_edition,T:bof_negative_consumable,T_vars=1}Negative"
+                    }
                 },
                 unlock = {
                     "Have one of each",
@@ -1421,7 +1430,7 @@ return {
                     "Convert each scored",
                     "card with {C:dark,T:k_bof_shade_dark,T_set:Other}Dark{} shade into",
                     "{C:light,T:k_bof_shade_light,T_set:Other}Light{} shade and {C:attention}vice versa",
-                    "No effect if Joker slots are full"
+                    "{s:0.8}No effect if Joker slots are full"
                 },
                 unlock = {
                     "Have only one",
@@ -1481,10 +1490,15 @@ return {
             b_bof_lightning = {
                 name = "Lightning Deck",
                 text = {
-                    "{C:attention}Face{} cards in deck",
-                    "start as {C:attention,T:m_mult}Mult Cards",
-                    "Played cards do not give",
-                    "their {C:attention}base chips{} when scored"
+                    {
+                        "{C:attention}Face{} cards in deck",
+                        "start as {C:attention,T:m_mult}Mult Cards"
+                    },
+                    {
+                        "Played cards do",
+                        "not give their {C:attention}base",
+                        "{C:attention}chips{} when scored"
+                    }
                 },
                 unlock = {
                     "Win a run without ever",
@@ -2270,6 +2284,7 @@ return {
             bof_most_common_suit = "(most common suit in deck)",
 
             bof_bof = "Bundles Of Fun",
+            bof_bod = "Bundles Of Dih",
             bof_appetizers = "Appetizers",
             bof_jesters = "Jesters",
             bof_artisans = "Artisans",
