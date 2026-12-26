@@ -224,31 +224,12 @@ end
 -- reset stuff on new run
 local original_game_start_run = Game.start_run
 local function bof_set_stock_blind_mults(mult_by_type)
-    if type(mult_by_type) ~= "table" then
-        return
-    end
-    local pools = {
-        Small = G.P_BLINDS,
-        Big = G.P_BLINDS,
-        Boss = G.P_BLINDS,
-        Teeny = G.P_TEENY_BLINDS,
-        CEO = G.P_CEO_BLINDS
-    }
-    local all_pools = { G.P_BLINDS or {}, G.P_TEENY_BLINDS or {}, G.P_CEO_BLINDS or {} }
-    for blind_type, blind_table in pairs(mult_by_type) do
-        if type(blind_table) == "number" then
-            for _, pool in ipairs(all_pools) do
-                if type(pool[blind_type]) == "table" then
-                    pool[blind_type].mult = blind_table
-                end
-            end
-        else
-            local pool = pools[blind_type]
-            if pool and type(blind_table) == "table" then
-                for key, mult in pairs(blind_table) do
-                    if type(mult) == "number" and type(pool[key]) == "table" then
-                        pool[key].mult = mult
-                    end
+    if type(mult_by_type) ~= "table" then return end
+    for _, blind_table in pairs(mult_by_type) do
+        if type(blind_table) == "table" then
+            for key, mult in pairs(blind_table) do
+                if type(mult) == "number" and type(BOF.nc(G.P_BLINDS, key)) == "table" then
+                    G.P_BLINDS[key].mult = mult
                 end
             end
         end

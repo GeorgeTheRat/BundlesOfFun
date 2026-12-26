@@ -103,19 +103,19 @@ BundlesOfFun.Joker {
                     blind_type = "Boss"
                 end
                 if blind_type then
-                    local pools = {
-                        Small = { bl_small = G.P_BLINDS.bl_small },
-                        Big   = { bl_big = G.P_BLINDS.bl_big }
-                    }
-                    if blind_type == "Boss" then
-                        pools.Boss = {}
+                    local active_pool
+                    if blind_type == "Small" then
+                        active_pool = { bl_small = G.P_BLINDS.bl_small }
+                    elseif blind_type == "Big" then
+                        active_pool = { bl_big = G.P_BLINDS.bl_big }
+                    else
+                        active_pool = {}
                         for k, v in pairs(G.P_BLINDS) do
                             if type(v) == "table" and v.boss then
-                                pools.Boss[k] = v
+                                active_pool[k] = v
                             end
                         end
                     end
-                    local active_pool = pools[blind_type]
                     if active_pool then
                         G.GAME.bof_stock_original_mult = G.GAME.bof_stock_original_mult or {}
                         G.GAME.bof_stock_original_mult[blind_type] = G.GAME.bof_stock_original_mult[blind_type] or {}
