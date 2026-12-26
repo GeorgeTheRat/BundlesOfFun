@@ -30,7 +30,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.before then
             local diamonds = 0
-            for _, played_card in ipairs(context.full_hand) do
+            for _, played_card in pairs(context.full_hand) do
                 if played_card:is_suit("Diamonds") then
                     diamonds = diamonds + 1
                 end

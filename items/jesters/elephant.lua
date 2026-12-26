@@ -19,7 +19,7 @@ BundlesOfFun.Joker {
         if context.joker_main then
             local all_same_rank = true
             local first_rank = context.full_hand[1].base.value
-            for _, c in ipairs(context.full_hand) do
+            for _, c in pairs(context.full_hand) do
                 if c.no_rank or c.base.value ~= first_rank then
                     all_same_rank = false
                     break

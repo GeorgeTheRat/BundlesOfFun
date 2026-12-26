@@ -83,13 +83,13 @@ BundlesOfFun.Joker {
         end
         if context.after then
             local target_enh, destroyed = card.ability.extra.enhancement or "m_bonus", {}
-            for _, c in ipairs(context.full_hand) do
+            for _, c in pairs(context.full_hand) do
                 if not c.debuff and SMODS.get_enhancements(c)[target_enh] then
-                    destroyed[#destroyed + 1] = c
+                    table.insert(destroyed, c)
                 end
             end
             if #destroyed > 0 then
-                for _, c in ipairs(destroyed) do
+                for _, c in pairs(destroyed) do
                     SMODS.destroy_cards(c)
                 end
                 local reduction_mult = (1 - card.ability.extra.blind_reduction * 0.01) ^ #destroyed

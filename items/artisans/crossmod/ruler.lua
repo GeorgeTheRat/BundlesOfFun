@@ -28,7 +28,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.before then
             local crowns = 0
-            for _, played_card in ipairs(context.full_hand) do
+            for _, played_card in pairs(context.full_hand) do
                 if played_card:is_suit("paperback_Crowns") then
                     crowns = crowns + 1
                 end

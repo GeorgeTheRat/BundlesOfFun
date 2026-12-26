@@ -33,8 +33,7 @@ BundlesOfFun.Joker {
             end
         end
         if context.individual and context.cardarea == G.play and card.ability.bof_target_enhancement then
-            local enhancements = SMODS.get_enhancements(context.other_card)
-            if enhancements[card.ability.bof_target_enhancement] then
+            if SMODS.get_enhancements(context.other_card)[card.ability.bof_target_enhancement] then
                 context.other_card.ability.perma_x_mult = (context.other_card.ability.perma_x_mult or 0) + card.ability.extra.xmult
                 return {
                     message = localize("k_upgrade_ex"),

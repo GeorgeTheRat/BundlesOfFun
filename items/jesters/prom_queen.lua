@@ -15,7 +15,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.hand and not context.end_of_round and context.other_card:get_id() == 12 then
             local king_count = 0
-            for _, played_card in ipairs(context.full_hand) do
+            for _, played_card in pairs(context.full_hand) do
                 if played_card:get_id() == 13 then
                     king_count = king_count + 1
                 end

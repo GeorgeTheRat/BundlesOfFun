@@ -11,7 +11,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.repetition and context.cardarea == G.play then
             local six_count = 0
-            for _, c in ipairs(G.play.cards) do
+            for _, c in pairs(context.full_hand) do
                 if c.base.id == 6 then
                     six_count = six_count + 1
                 end

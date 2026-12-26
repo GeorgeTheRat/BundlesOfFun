@@ -12,7 +12,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.before then
             card:juice_up(0.3, 0.5)
-            for i, v in ipairs(context.full_hand) do
+            for i, v in pairs(context.full_hand) do
                 local new_card = SMODS.copy_card(context.full_hand[i], { area = G.hand })
                 new_card:start_materialize()
                 SMODS.calculate_context({ playing_card_added = true, cards = { new_card } })

@@ -29,9 +29,8 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.after and not context.blueprint then
             local enhanced_count = 0
-            for _, played_card in ipairs(context.scoring_hand) do
-                local enhancements = SMODS.get_enhancements(played_card)
-                if next(enhancements) then
+            for _, played_card in pairs(context.scoring_hand) do
+                if next(SMODS.get_enhancements(played_card)) then
                     enhanced_count = enhanced_count + 1
                 end
             end

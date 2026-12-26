@@ -11,7 +11,7 @@ BundlesOfFun.Joker {
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play then
             local highest_rank = -1
-            for _, played_card in ipairs(context.full_hand) do
+            for _, played_card in pairs(context.full_hand) do
                 local card_id = played_card:get_id()
                 if card_id > highest_rank then
                     highest_rank = card_id
